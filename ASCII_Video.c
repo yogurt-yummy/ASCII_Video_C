@@ -11,40 +11,52 @@ int preview_00(void);
 int preview_00(void)
 {
 
-    int user_key;
-    initscr();
+    int user_key; // To store the key user pressed
+    initscr(); // starting ncurses terminal 
     keypad(stdscr, TRUE); // I was told that it is required to read the arrow key , and i checked and found that without it the program just closes if i press arrow key 
 
     printw("||=============================================================================||\n");
     printw("||                          Video to ASCII Art Converter                       ||\n");
     printw("||=============================================================================||\n");
 
+    char options[3][20] = {"Start Conversion", "About Me", "Exit"}; // just options array , nothing more
+    int selected_option = 0; // the option user selects , keeping the first option as defualt
+
+    
+    for(int i = 0; i < 3; i++){
+        if(selected_option == i){
+            printw(" > %s\n",options[i]);
+        }else{
+            printw("%s\n",options[i]);
+        }
+    }
+
 
     // ===================== enter key ====================== (i m doinf this === like thing so that i could spot it easliy after the code becomnes bigger)
-    user_key = getch();
-    printw("Press ENTER to get its ascii.\n");
-    // I will keep this output comment as i keep forgeting the ascii value of keys i need 
-    printw("Enter ASCII -> %d .\n",user_key);  // Enter -> 10
+    // user_key = getch();
+    // printw("Press ENTER to get its ascii.\n");
+    // // I will keep this output comment as i keep forgeting the ascii value of keys i need 
+    // printw("Enter ASCII -> %d .\n",user_key);  // Enter -> 10
     
-    // ================= backspace ===============
-    printw("Press BACKSPACE to get its ascii.\n");
-    user_key = getch();
-    printw("Backspace ASCII -> %d .\n",user_key); // Backspace -> 263
+    // // ================= backspace ===============
+    // printw("Press BACKSPACE to get its ascii.\n");
+    // user_key = getch();
+    // printw("Backspace ASCII -> %d .\n",user_key); // Backspace -> 263
 
-    // ============== esc ======================
-    printw("Press ESC to get its ASCII.\n");
-    user_key = getch();
-    printw("ESC ASCII -> %d .\n",user_key); // ESC -> 27
+    // // ============== esc ======================
+    // printw("Press ESC to get its ASCII.\n");
+    // user_key = getch();
+    // printw("ESC ASCII -> %d .\n",user_key); // ESC -> 27
     
-    // ========== up arrow =========
-    printw("Press UP arrow.\n");
-    user_key = getch();
-    printw("UP Arrow ASCII -> %d .\n",user_key); // UP -> 259
+    // // ========== up arrow =========
+    // printw("Press UP arrow.\n");
+    // user_key = getch();
+    // printw("UP Arrow ASCII -> %d .\n",user_key); // UP -> 259
 
-    // ========== down arrow ==============
-    printw("Press DOWN Arrow.\n");
-    user_key = getch();
-    printw("DOWN Arrow ASCII -> %d .\n",user_key); // DOWN -> 258
+    // // ========== down arrow ==============
+    // printw("Press DOWN Arrow.\n");
+    // user_key = getch();
+    // printw("DOWN Arrow ASCII -> %d .\n",user_key); // DOWN -> 258
     
     getch();
     endwin();
