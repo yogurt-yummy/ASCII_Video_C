@@ -13,21 +13,39 @@ int preview_00(void)
 
     int user_key;
     initscr();
+    keypad(stdscr, TRUE); // I was told that it is required to read the arrow key , and i checked and found that without it the program just closes if i press arrow key 
 
     printw("||=============================================================================||\n");
     printw("||                          Video to ASCII Art Converter                       ||\n");
     printw("||=============================================================================||\n");
 
 
-    
+    // ===================== enter key ====================== (i m doinf this === like thing so that i could spot it easliy after the code becomnes bigger)
     user_key = getch();
-    if(user_key == KEY_ENTER){
-        printw("You Pressed Enter.\n");
-    }else if(user_key == KEY_BACKSPACE){
-        printw("You Pressed BackSpace.\n");
-    }else{
-        printw("You Pressed something else.\n");
-    }
+    printw("Press ENTER to get its ascii.\n");
+    // I will keep this output comment as i keep forgeting the ascii value of keys i need 
+    printw("Enter ASCII -> %d .\n",user_key);  // Enter -> 10
+    
+    // ================= backspace ===============
+    printw("Press BACKSPACE to get its ascii.\n");
+    user_key = getch();
+    printw("Backspace ASCII -> %d .\n",user_key); // Backspace -> 263
+
+    // ============== esc ======================
+    printw("Press ESC to get its ASCII.\n");
+    user_key = getch();
+    printw("ESC ASCII -> %d .\n",user_key); // ESC -> 27
+    
+    // ========== up arrow =========
+    printw("Press UP arrow.\n");
+    user_key = getch();
+    printw("UP Arrow ASCII -> %d .\n",user_key); // UP -> 259
+
+    // ========== down arrow ==============
+    printw("Press DOWN Arrow.\n");
+    user_key = getch();
+    printw("DOWN Arrow ASCII -> %d .\n",user_key); // DOWN -> 258
+    
     getch();
     endwin();
 }
