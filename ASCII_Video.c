@@ -15,11 +15,10 @@ int preview_00(void)
     initscr();            // starting ncurses terminal
     keypad(stdscr, TRUE); // I was told that it is required to read the arrow key , and i checked and found that without it the program just closes if i press arrow key
 
-    
     char options[3][20] = {"Start Conversion", "About Me", "Exit"}; // just options array , nothing more
     int selected_option = 0;                                        // the option user selects , keeping the first option as defualt
-    
-    while ((user_key != 263) && (user_key != 27))  // && is used as we are using && and if one condition is true then it means they pressed the key to exit
+
+    while ((user_key != 263) && (user_key != 27)) // && is used as we are using && and if one condition is true then it means they pressed the key to exit
     {
         printw("||=============================================================================||\n");
         printw("||                          Video to ASCII Art Converter                       ||\n");
@@ -41,13 +40,24 @@ int preview_00(void)
 
         user_key = getch();
 
-        if (user_key == 258)
+        if (user_key == 258) // for down key
         {
+            if ((user_key == 258) && (selected_option == 2))
+            {
+                selected_option = -1; // -1 because the variable will be increased by one from the line below , then it will be 0 which is the first option yeeeee
+            }
             selected_option++;
+        }
+        else if (user_key == 259) // for up key
+        {
+            if ((user_key == 259) && (selected_option == 0))
+            {
+                selected_option = 3; // same logic , as we will be doing the decrement by one in the below code
+            }
+            selected_option--;
         }
         clear();
     }
-    
 
     // ===================== enter key ====================== (i m doinf this === like thing so that i could spot it easliy after the code becomnes bigger)
     // user_key = getch();
