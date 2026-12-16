@@ -90,6 +90,8 @@ int preview_00(void)
     // user_key = getch();
     // printw("DOWN Arrow ASCII -> %d .\n",user_key); // DOWN -> 258
 
+    return -1;
+
     getch();
     endwin();
 }
