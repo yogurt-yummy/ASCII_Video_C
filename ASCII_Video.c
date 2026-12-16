@@ -56,6 +56,10 @@ int preview_00(void)
             }
             selected_option--;
         }
+        else if (user_key == 10)
+        {
+            return selected_option;
+        }
         clear();
     }
 
@@ -91,11 +95,18 @@ int preview_00(void)
 
 int main()
 {
+    initscr();
     int user_location = 0; // last time i was having issue understanding the flow , thats why i will try to track the user via this variable
+    int user_choice = 0; // will select user choice here 
+    char options[3][20] = {"Start Conversion", "About Me", "Exit"};
 
     if (user_location == 0)
     {
-        preview_00();
+        user_choice = preview_00();
+        printw("User choose option : %s .\n",options[user_choice]);
+        getch();
+        
     }
+    endwin();
     return 0;
 }
