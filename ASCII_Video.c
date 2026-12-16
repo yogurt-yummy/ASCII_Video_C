@@ -19,7 +19,7 @@ int preview_00(void)
     char options[3][20] = {"Start Conversion", "About Me", "Exit"}; // just options array , nothing more
     int selected_option = 0;                                        // the option user selects , keeping the first option as defualt
     
-    while ((user_key != 263) || (user_key != 27))
+    while ((user_key != 263) && (user_key != 27))  // && is used as we are using && and if one condition is true then it means they pressed the key to exit
     {
         printw("||=============================================================================||\n");
         printw("||                          Video to ASCII Art Converter                       ||\n");
@@ -47,6 +47,7 @@ int preview_00(void)
         }
         clear();
     }
+    
 
     // ===================== enter key ====================== (i m doinf this === like thing so that i could spot it easliy after the code becomnes bigger)
     // user_key = getch();
