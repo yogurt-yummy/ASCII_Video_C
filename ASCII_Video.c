@@ -6,6 +6,7 @@
 
 // The following are function decleration
 int preview_00(void);
+int preview_01(int);
 
 // The following are function defination
 int preview_00(void)
@@ -92,7 +93,12 @@ int preview_00(void)
     getch();
     endwin();
 }
+int preview_01(int a){
+    initscr();
 
+    printw("Another function reached.\n");
+    endwin();
+}
 int main()
 {
     initscr();
@@ -100,13 +106,18 @@ int main()
     int user_choice = 0; // will select user choice here 
     char options[3][20] = {"Start Conversion", "About Me", "Exit"};
 
-    if (user_location == 0)
-    {
-        user_choice = preview_00();
-        printw("User choose option : %s .\n",options[user_choice]);
-        getch();
-        
+    switch(user_location){
+        case 0:{
+            user_choice = preview_00();
+            user_location++;
+        }
+        case 1:{
+            user_choice = preview_01(user_choice);
+            user_location++;
+        }
     }
+
+    
     endwin();
     return 0;
 }
