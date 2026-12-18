@@ -5,25 +5,38 @@
 #include <stdio.h>
 #include <ncurses.h>
 
+// These are just function decleartion
+int function_01(void);
+int function_02(void);
+int function_03(void);
+
 int function_01()
 {
-    initscr();
+    // initscr();
     printw("1");
     int user_key = getch();
-    endwin();
+    // endwin();
     return user_key;
 }
 int function_02()
 {
-    initscr();
+    // initscr();
     printw("2");
     int user_key = getch();
-    endwin();
+    // endwin();
+    return user_key;
+}
+int function_03(){
+
+    printw("3");
+    int user_key = getch();
     return user_key;
 }
 int main()
 {
 
+    initscr();
+    keypad(stdscr, TRUE);
     int position = 1;
     int running = 1;
     int user_key;
@@ -35,7 +48,8 @@ int main()
         case 1:
         {
             user_key = function_01();
-            if((user_key == 263) || (user_key == 27)){
+            if ((user_key == 263) || (user_key == 27))
+            {
                 running = 0;
             }
             position++;
@@ -44,14 +58,35 @@ int main()
         case 2:
         {
             user_key = function_02();
-            if(user_key == 263){
+            if (user_key == 27)
+            {
                 running = 0;
-            }else if(user_key == 263){
-                position--;
+                break;
             }
+            else if ((user_key == 263) || (user_key == KEY_BACKSPACE))
+            {
+                position--;
+                break;
+            }
+            position++;
             break;
+        }
+        case 3:
+        {
+            user_key = function_03();
+            if (user_key == 27)
+            {
+                running = 0;
+                break;
+            }
+            else if ((user_key == 263) || (user_key == KEY_BACKSPACE))
+            {
+                position--;
+                break;
+            }
         }
         }
     }
+    endwin();
     return 0;
 }

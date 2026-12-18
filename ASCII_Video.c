@@ -96,10 +96,8 @@ int preview_00(void)
     endwin();
 }
 int preview_01(int a){
-    initscr();
 
     printw("Another function reached.\n");
-    endwin();
 }
 int main()
 {
@@ -107,7 +105,9 @@ int main()
     int user_location = 0; // last time i was having issue understanding the flow , thats why i will try to track the user via this variable
     int user_choice = 0; // will select user choice here 
     char options[3][20] = {"Start Conversion", "About Me", "Exit"};
+    int running = 1; // i will be tracking if the main loop which i m going to use below is working or not
 
+    while()
     switch(user_location){
         case 0:{
             user_choice = preview_00();
