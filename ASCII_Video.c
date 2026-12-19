@@ -6,14 +6,14 @@
 
 // The following are function decleration
 int preview_00(void);
-int preview_01(int);
+int about_me(void);
+int show_directory(int); // i will be using it to show directory of the video folder
 
 // The following are function defination
 int preview_00(void)
 {
 
     int user_key = 0;     // To store the key user pressed
-    initscr();            // starting ncurses terminal
     keypad(stdscr, TRUE); // I was told that it is required to read the arrow key , and i checked and found that without it the program just closes if i press arrow key
 
     char options[3][20] = {"Start Conversion", "About Me", "Exit"}; // just options array , nothing more
@@ -25,7 +25,7 @@ int preview_00(void)
         printw("||                          Video to ASCII Art Converter                       ||\n");
         printw("||=============================================================================||\n\n");
 
-        printf("\n");
+        printw("\n");
 
         for (int i = 0; i < 3; i++)
         {
@@ -93,33 +93,53 @@ int preview_00(void)
     return -1;
 
     getch();
-    endwin();
 }
-int preview_01(int a){
 
-    printw("Another function reached.\n");
-}
 int main()
 {
     initscr();
+    keypad(stdscr, TRUE);
+
     int user_location = 0; // last time i was having issue understanding the flow , thats why i will try to track the user via this variable
-    int user_choice = 0; // will select user choice here 
+    int user_choice = 0;   // will select user choice here
     char options[3][20] = {"Start Conversion", "About Me", "Exit"};
     int running = 1; // i will be tracking if the main loop which i m going to use below is working or not
+    int user_directory;
 
-    while()
-    switch(user_location){
-        case 0:{
+    while (running == 1)
+    {
+        switch (user_location)
+        {
+        case 0:
+        {
             user_choice = preview_00();
-            user_location++;
+            if (user_choice == 0)
+            {
+                user_location = 1; // will make function to show the directory
+            }
+            else if (user_choice == 1)
+            {
+                user_location = 2; // function to show ABOUT ME
+            }
+            else if (user_choice == 2)
+            {
+                running = 0;
+                endwin(); // closing the ncurses generated terminal
+                return 0; // just exit
+            }
+            break;
         }
-        case 1:{
-            user_choice = preview_01(user_choice);
-            user_location++;
+        case 1:
+        {
+            break;
+        }
+        case 2:
+        {
+            break;
+        }
         }
     }
 
-    
     endwin();
     return 0;
 }
