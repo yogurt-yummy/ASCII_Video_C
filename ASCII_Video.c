@@ -13,6 +13,8 @@ int show_directory(int); // i will be using it to show directory of the video fo
 int preview_00(void)
 {
 
+    clear();
+    refresh();
     int user_key = 0;     // To store the key user pressed
     keypad(stdscr, TRUE); // I was told that it is required to read the arrow key , and i checked and found that without it the program just closes if i press arrow key
 
@@ -94,6 +96,45 @@ int preview_00(void)
 
     getch();
 }
+// Show Directory
+
+int show_directory(int dummy)
+{
+
+    return 0;
+}
+// ABOUT MEEEEE
+int about_me(void)
+{
+
+    int user_key;
+
+    clear();
+    refresh();
+    printw("||======================================================================||\n");
+    printw("||                                About Me                              ||\n");
+    printw("||======================================================================||\n");
+
+    printw("\n");
+
+    printw("Hello , I am YOGURT . I am a student trying to learn C . Previously I made an Image to ASCII ART generator .\nI made that as a foundation so that I could make this project , a VIDEO to ASCII generator . I am writing \nthis note , when I havent finished making the project (VIDEO to ASCII) . I plan to make VIDEO to ASCII just \nbecause I thought it will cool , and will help me in my journey of mastering C . I hope you will like this \nproject of mine . Thank You so much for reading this little note of mine . Have a nice day =)");
+
+    printw("\n\n\n\n\n");
+
+    printw("Press BACKSPACE to go Back to Main Menu.\n");
+    printw("Press ESC to force exit the entire Program.\n");
+
+    user_key = getch();
+
+    if (user_key == 263)
+    {
+        return user_key;
+    }
+    else if (user_key == 27)
+    {
+        return user_key;
+    }
+}
 
 int main()
 {
@@ -125,15 +166,31 @@ int main()
             {
                 running = 0;
                 endwin(); // closing the ncurses generated terminal
-                return 0; // just exit
+                return 0; // just exit already
             }
             break;
         }
         case 1:
         {
-            break;
+            int dummy_varible;
+            user_location = show_directory(dummy_varible); // keeping this dummy variable so that i could compile without error as i am working in another section
         }
         case 2:
+        {
+            user_choice = about_me();
+            if (user_choice == 263)
+            {
+                user_location = 0;
+            }
+            else if (user_choice == 27)
+            {
+                running = 0;
+                endwin();
+                return 0;
+            }
+            break;
+        }
+        case 3:
         {
             break;
         }
