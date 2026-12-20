@@ -3,11 +3,12 @@
 // The following section is written to add library or header files for the main program
 #include <stdio.h>   // This is standard input output library
 #include <ncurses.h> // I am going to use this library for things like getch which is not available for linux (as conio.h doesnt work on linux) and using ncurses library , i can print things an another terminal created by ncurses inside out terminal
+#include <dirent.h>  // I am including this library because I want to read the directory as well
 
 // The following are function decleration
 int preview_00(void);
 int about_me(void);
-int show_directory(int); // i will be using it to show directory of the video folder
+int show_directory(void); // i will be using it to show directory of the video folder
 
 // The following are function defination
 int preview_00(void)
@@ -98,9 +99,22 @@ int preview_00(void)
 }
 // Show Directory
 
-int show_directory(int dummy)
+int show_directory(void)
 {
 
+    // 1st opening the directory
+    DIR *directory = opendir("./Videos");
+
+    // Now we check if the directory was successfully opened or not
+    if (directory == NULL)
+    {
+        printw("Error opening the directory.\n");
+        getch();
+        return 0;
+    }else{
+        printw("Opened the directory successfully.\n");
+    }
+    getch();
     return 0;
 }
 // ABOUT MEEEEE
@@ -172,8 +186,8 @@ int main()
         }
         case 1:
         {
-            int dummy_varible;
-            user_location = show_directory(dummy_varible); // keeping this dummy variable so that i could compile without error as i am working in another section
+            int user_choice = show_directory();
+            break;
         }
         case 2:
         {
