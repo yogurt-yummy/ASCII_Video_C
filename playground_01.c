@@ -175,12 +175,9 @@ int main()
         // . -> current directory
         // .. -> parrent directory
         // i dont really want it to mess up anything and thats why i will be ignore these two directory in my code , as they are no use to me , i mean at least not rn
-        if ((strcmp(entry->d_name, ".")) == 0)
+        if ((strcmp(entry->d_name, ".") == 0) || (strcmp(entry->d_name, "..") == 0))
         {
-            printf("Current Directory found.\n");
-        }
-        else if (strcmp(entry->d_name,"..") == 0){
-            printf("Parent Directory Found.\n");
+            continue;
         }
         printf("%s\n", entry->d_name);
     }
